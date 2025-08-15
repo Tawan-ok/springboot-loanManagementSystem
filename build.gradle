@@ -21,9 +21,9 @@ repositories {
 dependencies {
 	// ===== Spring Boot Starters =====
 	implementation 'org.springframework.boot:spring-boot-starter-web'
-//	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-//	implementation 'org.springframework.boot:spring-boot-starter-security'
-//	implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 //	implementation 'org.springframework.boot:spring-boot-starter-log4j2'
 
@@ -31,20 +31,27 @@ dependencies {
 	runtimeOnly 'org.postgresql:postgresql'
 	implementation 'org.liquibase:liquibase-core'
 
+	// ===== Lombok (must be before MapStruct) =====
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+
 	// ===== MapStruct =====
 	implementation 'org.mapstruct:mapstruct:1.5.5.Final'
 	annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
-
-	// ===== Lombok =====
-	compileOnly 'org.projectlombok:lombok'
-	annotationProcessor 'org.projectlombok:lombok'
+	
+	// For both Lombok and MapStruct to work together
+	annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
 
 	// ===== Testing =====
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.spockframework:spock-core:2.3-groovy-4.0'
 	testImplementation 'org.spockframework:spock-spring:2.3-groovy-4.0'
-	testImplementation 'org.codehaus.groovy:groovy:4.0.15'
-	testImplementation 'org.codehaus.groovy:groovy-json:4.0.15'
+	testImplementation 'org.apache.groovy:groovy:4.0.15'
+	testImplementation 'org.apache.groovy:groovy-json:4.0.15'
+	
+	// Test annotation processors
+	testCompileOnly 'org.projectlombok:lombok'
+	testAnnotationProcessor 'org.projectlombok:lombok'
 
 	// ===== JWT (ถ้าต้องใช้ใน OAuth2) =====
 	implementation 'com.nimbusds:nimbus-jose-jwt:9.37'
